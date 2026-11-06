@@ -14,8 +14,7 @@ import nl.ulso.curator.addon.project.ProjectSettings;
 import nl.ulso.curator.query.Query;
 import nl.ulso.vmc.backlink.BacklinkModule;
 import nl.ulso.vmc.bilateral.BilateralMeetingModule;
-import nl.ulso.vmc.directory.DirectoryModule;
-import nl.ulso.vmc.directory.DirectorySettings;
+import nl.ulso.vmc.directory.DirectoryExtensionModule;
 import nl.ulso.vmc.graph.*;
 import nl.ulso.vmc.hook.HooksQuery;
 
@@ -24,6 +23,7 @@ import java.util.Locale;
 import java.util.Set;
 
 import static java.util.Locale.ENGLISH;
+import static nl.ulso.curator.CuratorModule.CONFIGURATION_DOCUMENT_KEY;
 import static nl.ulso.curator.CuratorModule.WATCH_DOCUMENT_KEY;
 import static nl.ulso.curator.VaultPaths.pathInUserHome;
 import static nl.ulso.vmc.graph.Shape.HEXAGON;
@@ -35,7 +35,7 @@ import static nl.ulso.vmc.graph.Shape.STADIUM;
     AlfredModule.class,
     OmniFocusModule.class,
     BilateralMeetingModule.class,
-    DirectoryModule.class,
+    DirectoryExtensionModule.class,
     MermaidGraphModule.class,
     BacklinkModule.class
 })
@@ -48,7 +48,6 @@ abstract class RabobankNotesCuratorModule
     private static final String TEAMS_FOLDER = "Teams";
     private static final String THIRD_PARTIES_FOLDER = "3rd Parties";
     private static final String ACTIVITIES_SECTION = "Activities";
-    private static final String CONTACTS_SECTION = "Contacts";
 
     @Provides
     static Path provideVaultPath()
@@ -67,6 +66,15 @@ abstract class RabobankNotesCuratorModule
     static String watchDocument()
     {
         return "WATCHDOC";
+    }
+
+    /// The configuration document enables extensions; see the [DirectoryExtensionModule] for the
+    /// directory.
+    @Provides
+    @Named(CONFIGURATION_DOCUMENT_KEY)
+    static String configurationDocument()
+    {
+        return "CONFIG";
     }
 
     @Binds
@@ -115,17 +123,6 @@ abstract class RabobankNotesCuratorModule
                           "💼 Various",
                           "💬 Reminders"
                       ).contains(name)
-        );
-    }
-
-    @Provides
-    static DirectorySettings provideOrganizationSettings()
-    {
-        return new DirectorySettings(
-            TEAMS_FOLDER,
-            CONTACTS_FOLDER,
-            THIRD_PARTIES_FOLDER,
-            CONTACTS_SECTION
         );
     }
 

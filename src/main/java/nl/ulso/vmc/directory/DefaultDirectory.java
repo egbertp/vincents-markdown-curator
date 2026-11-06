@@ -1,7 +1,7 @@
 package nl.ulso.vmc.directory;
 
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
+import nl.ulso.curator.extension.ExtensionScope;
 import nl.ulso.curator.change.ChangeHandler;
 import nl.ulso.curator.change.ChangeProcessorTemplate;
 import nl.ulso.curator.statistics.MeasurementCollector;
@@ -18,7 +18,7 @@ import static nl.ulso.curator.change.Change.isUpdate;
 import static nl.ulso.curator.change.ChangeHandler.newChangeHandler;
 import static org.slf4j.LoggerFactory.getLogger;
 
-@Singleton
+@ExtensionScope
 final class DefaultDirectory
     extends ChangeProcessorTemplate
     implements Directory, MeasurementTracker

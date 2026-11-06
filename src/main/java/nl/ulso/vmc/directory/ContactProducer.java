@@ -1,13 +1,13 @@
 package nl.ulso.vmc.directory;
 
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
+import nl.ulso.curator.extension.ExtensionScope;
 import nl.ulso.curator.change.EntityTransformer;
 import nl.ulso.curator.vault.Document;
 
 import java.util.Optional;
 
-@Singleton
+@ExtensionScope
 final class ContactProducer
     extends EntityTransformer<Document, Contact>
 {

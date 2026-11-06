@@ -4,14 +4,20 @@ import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.IntoSet;
 import nl.ulso.curator.change.ChangeProcessor;
+import nl.ulso.curator.extension.ExtensionBinding;
 import nl.ulso.curator.query.Query;
 import nl.ulso.curator.statistics.MeasurementTracker;
 
+/// Bindings of the directory extension; see [DirectoryExtension].
+///
+/// All change processors, queries and trackers are qualified with [ExtensionBinding] so that they
+/// end up in the extension, not in the curator that loads it.
 @Module
-public abstract class DirectoryModule
+abstract class DirectoryModule
 {
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindContactProducer(ContactProducer producer);
 
     @Binds
@@ -19,14 +25,17 @@ public abstract class DirectoryModule
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindContactProcessor(DefaultContactRepository processor);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract MeasurementTracker bindContactTracker(DefaultContactRepository tracker);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindTeamProducer(TeamProducer producer);
 
     @Binds
@@ -34,14 +43,17 @@ public abstract class DirectoryModule
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindTeamProcessor(DefaultTeamRepository processor);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract MeasurementTracker bindTeamTracker(DefaultTeamRepository tracker);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindThirdPartyProducer(ThirdPartyProducer producer);
 
     @Binds
@@ -49,19 +61,23 @@ public abstract class DirectoryModule
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindThirdPartyProcessor(DefaultThirdPartyRepository processor);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract MeasurementTracker bindThirdPartyTracker(DefaultThirdPartyRepository tracker);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindTeamOrganizationalUnitProducer(
         TeamOrganizationalUnitProducer producer);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindThirdPartyOrganizationalUnitProducer(
         ThirdPartyOrganizationalUnitProducer producer);
 
@@ -70,17 +86,21 @@ public abstract class DirectoryModule
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindDirectoryProcessor(DefaultDirectory processor);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract MeasurementTracker bindDirectoryTracker(DefaultDirectory tracker);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract Query bindRolesQuery(RolesQuery query);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract Query bindSubteamsQuery(DepartmentsQuery query);
 }

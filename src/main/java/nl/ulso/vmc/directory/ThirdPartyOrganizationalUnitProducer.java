@@ -1,10 +1,10 @@
 package nl.ulso.vmc.directory;
 
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
+import nl.ulso.curator.extension.ExtensionScope;
 import nl.ulso.curator.vault.Document;
 
-@Singleton
+@ExtensionScope
 final class ThirdPartyOrganizationalUnitProducer
     extends OrganizationalUnitProcessor<ThirdParty>
 {
