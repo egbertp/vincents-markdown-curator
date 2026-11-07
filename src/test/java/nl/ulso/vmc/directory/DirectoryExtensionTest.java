@@ -8,6 +8,12 @@ import jakarta.inject.Singleton;
 import nl.ulso.curator.Curator;
 import nl.ulso.curator.CuratorModule;
 import nl.ulso.curator.RunMode;
+import nl.ulso.curator.addon.alfred.AlfredExtensionModule;
+import nl.ulso.curator.addon.journal.JournalExtensionModule;
+import nl.ulso.curator.addon.project.ProjectExtensionModule;
+import nl.ulso.curator.addon.projectjournal.ProjectJournalExtensionModule;
+import nl.ulso.vmc.bilateral.BilateralMeetingExtensionModule;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -18,13 +24,37 @@ import java.nio.file.Path;
 import static nl.ulso.curator.CuratorModule.CONFIGURATION_DOCUMENT_KEY;
 import static org.assertj.core.api.Assertions.assertThat;
 
-/// Runs a complete curator on a temporary vault, with the directory loaded as an extension.
+/// Runs a complete curator on a temporary vault, with the directory - and others - loaded as
+/// extensions.
 class DirectoryExtensionTest
 {
     private static final String QUERY = "<!--query:%s-->\n<!--/query-->\n";
 
     @TempDir
     static Path vaultPath;
+
+    @BeforeEach
+    void cleanVault()
+        throws IOException
+    {
+        try (var paths = Files.list(vaultPath))
+        {
+            for (var path : paths.toList())
+            {
+                if (Files.isDirectory(path))
+                {
+                    try (var children = Files.list(path))
+                    {
+                        for (var child : children.toList())
+                        {
+                            Files.delete(child);
+                        }
+                    }
+                }
+                Files.delete(path);
+            }
+        }
+    }
 
     @Test
     void directoryIsLoadedFromConfiguration()
@@ -45,7 +75,37 @@ class DirectoryExtensionTest
         assertThat(curator.query("roles").description())
             .isNotEqualTo(curator.query("unknown").description());
         assertThat(Files.readString(vaultPath.resolve("Status.md")))
-            .contains("- ✅ directory");
+            .contains("- ✅ **directory**");
+    }
+
+    @Test
+    void directoryLoadsTogetherWithOtherExtensions()
+        throws IOException
+    {
+        write("CONFIG.md", """
+            ---
+            extensions:
+              project:
+              journal:
+              projectjournal:
+              alfred:
+                projects-path: Projects
+              bilateral:
+              directory:
+            ---
+            """);
+        write("Projects/Project.md", "");
+        write("Journal/2026-11-07.md", "## Activities\n\n- [[Project]]\n");
+        write("Status.md", QUERY.formatted("extensions"));
+        var curator = DaggerDirectoryExtensionTest_TestCurator.create().curator();
+        curator.run(RunMode.ONCE);
+        var status = Files.readString(vaultPath.resolve("Status.md"));
+        assertThat(status).doesNotContain("❌");
+        for (var extension : new String[]{
+            "alfred", "bilateral", "directory", "journal", "project", "projectjournal"})
+        {
+            assertThat(status).contains("- ✅ **" + extension + "**");
+        }
     }
 
     private static void write(String path, String content)
@@ -63,7 +123,15 @@ class DirectoryExtensionTest
         Curator curator();
     }
 
-    @Module(includes = {CuratorModule.class, DirectoryExtensionModule.class})
+    @Module(includes = {
+        CuratorModule.class,
+        ProjectExtensionModule.class,
+        JournalExtensionModule.class,
+        ProjectJournalExtensionModule.class,
+        AlfredExtensionModule.class,
+        BilateralMeetingExtensionModule.class,
+        DirectoryExtensionModule.class
+    })
     abstract static class TestModule
     {
         @Provides

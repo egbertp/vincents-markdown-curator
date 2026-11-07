@@ -1,0 +1,26 @@
+---
+extensions:
+  project:
+    folder: Projects
+  journal:
+    folder: Journal
+    markers-folder: Markers
+    activities-section: Activities
+    projects-folder: Projects
+  projectjournal:
+  alfred:
+    projects-path: Projects
+    reminders-path: Reminders
+  omnifocus:
+    folder: 👨🏻‍💻 Personal
+    exclude-prefixes:
+      - ⚡️
+    exclude:
+      - 🤖 Routine
+      - 👨🏻‍💻 Various
+---
+
+Extensions loaded by the curator for this vault. Use the `extensions` query to see their status:
+
+<!--query:extensions-->
+<!--/query-->

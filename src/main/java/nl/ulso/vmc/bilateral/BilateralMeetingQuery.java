@@ -1,7 +1,7 @@
 package nl.ulso.vmc.bilateral;
 
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
+import nl.ulso.curator.extension.ExtensionScope;
 import nl.ulso.curator.addon.newday.NewDayAlarm;
 import nl.ulso.curator.change.Changelog;
 import nl.ulso.curator.query.*;
@@ -15,7 +15,7 @@ import static java.time.temporal.ChronoUnit.WEEKS;
 import static java.util.Collections.emptyMap;
 import static nl.ulso.vmc.bilateral.BilateralMeetingRepository.FALLBACK_NEVER;
 
-@Singleton
+@ExtensionScope
 final class BilateralMeetingQuery
     implements Query
 {

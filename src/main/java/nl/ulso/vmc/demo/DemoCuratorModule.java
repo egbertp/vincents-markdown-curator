@@ -4,17 +4,24 @@ import dagger.Module;
 import dagger.Provides;
 import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
-import nl.ulso.curator.addon.alfred.AlfredModule;
-import nl.ulso.curator.addon.alfred.AlfredSettings;
-import nl.ulso.curator.addon.journal.JournalSettings;
-import nl.ulso.curator.addon.project.ProjectSettings;
+import nl.ulso.curator.addon.alfred.AlfredExtensionModule;
+import nl.ulso.curator.addon.journal.JournalExtensionModule;
+import nl.ulso.curator.addon.project.ProjectExtensionModule;
+import nl.ulso.curator.addon.projectjournal.ProjectJournalExtensionModule;
 
 import java.nio.file.Path;
 
+import static nl.ulso.curator.CuratorModule.CONFIGURATION_DOCUMENT_KEY;
 import static nl.ulso.curator.CuratorModule.WATCH_DOCUMENT_KEY;
 import static nl.ulso.curator.VaultPaths.pathInUserHome;
 
-@Module(includes = {CuratorModule.class, AlfredModule.class})
+@Module(includes = {
+    CuratorModule.class,
+    ProjectExtensionModule.class,
+    JournalExtensionModule.class,
+    ProjectJournalExtensionModule.class,
+    AlfredExtensionModule.class
+})
 public class DemoCuratorModule
 {
     @Provides
@@ -30,28 +37,11 @@ public class DemoCuratorModule
         return "WATCHDOC";
     }
 
+    /// The configuration document enables and configures the extensions.
     @Provides
-    ProjectSettings projectSettings()
+    @Named(CONFIGURATION_DOCUMENT_KEY)
+    static String configurationDocument()
     {
-        return new ProjectSettings("Projects");
-    }
-
-    @Provides
-    JournalSettings journalSettings()
-    {
-        return new JournalSettings(
-            "Journal",
-            "Markers",
-            "Activities",
-            "Projects"
-        );
-    }
-
-    @Provides
-    static AlfredSettings alfredSettings()
-    {
-        return AlfredSettings.builder()
-            .projectsPath("Projects")
-            .build();
+        return "CONFIG";
     }
 }

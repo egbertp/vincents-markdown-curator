@@ -1,7 +1,7 @@
 package nl.ulso.vmc.bilateral;
 
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
+import nl.ulso.curator.extension.ExtensionScope;
 import nl.ulso.curator.addon.journal.Daily;
 import nl.ulso.curator.addon.journal.Journal;
 import nl.ulso.curator.change.*;
@@ -21,7 +21,7 @@ import static nl.ulso.vmc.bilateral.BilateralRegistryUpdate.BILATERAL_REGISTRY_U
 ///
 /// A bilateral meeting is recognized if a line in the daily starts with [#BILATERAL_PREFIX] and
 /// that same line links to a counterpart.
-@Singleton
+@ExtensionScope
 final class DefaultBilateralMeetingRepository
     extends ChangeProcessorTemplate
     implements BilateralMeetingRepository

@@ -1,12 +1,12 @@
 package nl.ulso.vmc.bilateral;
 
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
+import nl.ulso.curator.extension.ExtensionScope;
 import nl.ulso.curator.change.MapBasedEntityRepository;
 
 import java.util.Collection;
 
-@Singleton
+@ExtensionScope
 final class DefaultCounterpartRepository
     extends MapBasedEntityRepository<String, Counterpart>
     implements CounterpartRepository

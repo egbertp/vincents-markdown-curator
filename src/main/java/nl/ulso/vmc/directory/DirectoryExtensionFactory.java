@@ -3,7 +3,10 @@ package nl.ulso.vmc.directory;
 import jakarta.inject.Inject;
 import nl.ulso.curator.extension.Extension;
 import nl.ulso.curator.extension.ExtensionFactory;
+import nl.ulso.curator.extension.Services;
 import nl.ulso.dictionary.Dictionary;
+
+import java.util.Map;
 
 /// Creates the directory extension from its configuration. All settings are optional:
 ///
@@ -32,7 +35,24 @@ final class DirectoryExtensionFactory
     }
 
     @Override
-    public Extension create(Dictionary configuration)
+    public String description()
+    {
+        return "Directory of teams, contacts and third parties.";
+    }
+
+    @Override
+    public Map<String, String> supportedConfiguration()
+    {
+        return Map.of(
+            TEAMS_FOLDER, "Folder with teams; defaults to `Teams`.",
+            CONTACTS_FOLDER, "Folder with contacts; defaults to `Contacts`.",
+            THIRD_PARTIES_FOLDER, "Folder with third parties; defaults to `3rd Parties`.",
+            CONTACTS_SECTION, "Section in documents that lists contacts; defaults to `Contacts`."
+        );
+    }
+
+    @Override
+    public Extension create(Dictionary configuration, Services services)
     {
         return factory.create(new DirectorySettings(
             configuration.string(TEAMS_FOLDER, "Teams"),

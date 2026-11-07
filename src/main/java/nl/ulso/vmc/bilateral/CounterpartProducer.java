@@ -1,7 +1,7 @@
 package nl.ulso.vmc.bilateral;
 
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
+import nl.ulso.curator.extension.ExtensionScope;
 import nl.ulso.curator.change.EntityTransformer;
 import nl.ulso.curator.vault.Document;
 
@@ -9,7 +9,7 @@ import java.util.Optional;
 
 import static nl.ulso.vmc.bilateral.Counterpart.isCounterpart;
 
-@Singleton
+@ExtensionScope
 final class CounterpartProducer
     extends EntityTransformer<Document, Counterpart>
 {

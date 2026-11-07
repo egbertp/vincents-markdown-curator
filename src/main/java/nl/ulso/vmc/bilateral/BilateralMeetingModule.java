@@ -3,8 +3,8 @@ package nl.ulso.vmc.bilateral;
 import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.IntoSet;
-import nl.ulso.curator.addon.newday.NewDayModule;
 import nl.ulso.curator.change.ChangeProcessor;
+import nl.ulso.curator.extension.ExtensionBinding;
 import nl.ulso.curator.query.Query;
 import nl.ulso.curator.statistics.MeasurementTracker;
 
@@ -13,20 +13,25 @@ import nl.ulso.curator.statistics.MeasurementTracker;
 /// [Counterpart]s are contacts with a specific marking; see [CounterpartRepository]. Bilateral
 /// meetings are meetings with [Counterpart]s in the [nl.ulso.curator.addon.journal.Journal] that
 /// are recognized by a special pattern; see [BilateralMeetingRepository].
-@Module(includes = {NewDayModule.class})
-public abstract class BilateralMeetingModule
+///
+/// These are the bindings of the bilateral meeting extension; see [BilateralMeetingExtension].
+@Module
+abstract class BilateralMeetingModule
 {
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindCounterpartProducer(CounterpartProducer producer);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindCounterpartProcessor(
         DefaultCounterpartRepository counterpartRegistry);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract ChangeProcessor bindBilateralMeetingProcessor(
         DefaultBilateralMeetingRepository bilateralMeetingRegistry);
 
@@ -40,10 +45,12 @@ public abstract class BilateralMeetingModule
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract Query bindBilateralMeetingQuery(BilateralMeetingQuery bilateralMeetingQuery);
 
     @Binds
     @IntoSet
+    @ExtensionBinding
     abstract MeasurementTracker bindMeasurementTracker(
         DefaultCounterpartRepository counterpartRegistry);
 }

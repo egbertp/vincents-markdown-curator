@@ -5,12 +5,11 @@ import dagger.Module;
 import dagger.multibindings.IntoSet;
 import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
-import nl.ulso.curator.addon.alfred.AlfredModule;
-import nl.ulso.curator.addon.alfred.AlfredSettings;
-import nl.ulso.curator.addon.journal.JournalSettings;
-import nl.ulso.curator.addon.omnifocus.OmniFocusModule;
-import nl.ulso.curator.addon.omnifocus.OmniFocusSettings;
-import nl.ulso.curator.addon.project.ProjectSettings;
+import nl.ulso.curator.addon.alfred.AlfredExtensionModule;
+import nl.ulso.curator.addon.journal.JournalExtensionModule;
+import nl.ulso.curator.addon.omnifocus.OmniFocusExtensionModule;
+import nl.ulso.curator.addon.project.ProjectExtensionModule;
+import nl.ulso.curator.addon.projectjournal.ProjectJournalExtensionModule;
 import nl.ulso.curator.change.ChangeProcessor;
 import nl.ulso.curator.query.Query;
 import nl.ulso.vmc.backlink.BacklinkModule;
@@ -20,25 +19,23 @@ import nl.ulso.vmc.tweevv.volunteers.VolunteeringModule;
 
 import java.nio.file.Path;
 import java.util.Locale;
-import java.util.Set;
 
+import static nl.ulso.curator.CuratorModule.CONFIGURATION_DOCUMENT_KEY;
 import static nl.ulso.curator.CuratorModule.WATCH_DOCUMENT_KEY;
 import static nl.ulso.curator.VaultPaths.pathInUserHome;
 
 @Module(includes = {
     CuratorModule.class,
-    AlfredModule.class,
-    OmniFocusModule.class,
+    ProjectExtensionModule.class,
+    JournalExtensionModule.class,
+    ProjectJournalExtensionModule.class,
+    AlfredExtensionModule.class,
+    OmniFocusExtensionModule.class,
     VolunteeringModule.class,
     BacklinkModule.class
 })
 abstract class TweevvNotesCuratorModule
 {
-    private static final String PROJECT_FOLDER = "Projecten";
-    private static final String MARKER_SUB_FOLDER = "Markeringen";
-    private static final String JOURNAL_FOLDER = "Logboek";
-    private static final String ACTIVITIES_SECTION = "Activiteiten";
-
     @Provides
     static Path provideVaultPath()
     {
@@ -56,6 +53,14 @@ abstract class TweevvNotesCuratorModule
     static String watchDocument()
     {
         return "WATCHDOC";
+    }
+
+    /// The configuration document enables and configures the extensions.
+    @Provides
+    @Named(CONFIGURATION_DOCUMENT_KEY)
+    static String configurationDocument()
+    {
+        return "CONFIG";
     }
 
     @Binds
@@ -85,48 +90,4 @@ abstract class TweevvNotesCuratorModule
     @Binds
     @IntoSet
     abstract Query bindTrainerCsvQuery(TrainerCsvQuery trainerCsvQuery);
-
-    @Provides
-    static JournalSettings provideJournalSettings()
-    {
-        return new JournalSettings(
-            JOURNAL_FOLDER,
-            MARKER_SUB_FOLDER,
-            ACTIVITIES_SECTION,
-            PROJECT_FOLDER
-        );
-    }
-
-    @Provides
-    static ProjectSettings provideProjectSettings()
-    {
-        return new ProjectSettings(PROJECT_FOLDER);
-    }
-
-    @Provides
-    static OmniFocusSettings provideOmniFocusSettings()
-    {
-        return new OmniFocusSettings(
-            "🏐 TweeVV",
-            (name) -> !name.startsWith("⚡️") &&
-                      !Set.of(
-                          "🤖 Routine",
-                          "🏐 Diversen",
-                          "💶 Declaraties",
-                          "✉️ Eerstvolgende nieuwsbrief"
-                      ).contains(name)
-        );
-    }
-
-    @Provides
-    static AlfredSettings provideAlfredSettings()
-    {
-        return AlfredSettings.builder()
-            .contactsPath("Contacten")
-            .projectsPath(PROJECT_FOLDER)
-            .remindersPath("Reminders")
-            .teamsPath("Teams")
-            .thirdPartiesPath("3e partijen")
-            .build();
-    }
 }
