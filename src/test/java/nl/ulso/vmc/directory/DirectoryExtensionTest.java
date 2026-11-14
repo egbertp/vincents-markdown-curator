@@ -69,7 +69,7 @@ class DirectoryExtensionTest
             """);
         write("Groups/Team A.md", "");
         write("Contacts/Alice.md", "");
-        write("Status.md", QUERY.formatted("extensions"));
+        write("Status.md", QUERY.formatted("configuration"));
         var curator = DaggerDirectoryExtensionTest_TestCurator.create().curator();
         curator.run(RunMode.ONCE);
         assertThat(curator.query("roles").description())
@@ -96,7 +96,7 @@ class DirectoryExtensionTest
             """);
         write("Projects/Project.md", "");
         write("Journal/2026-11-07.md", "## Activities\n\n- [[Project]]\n");
-        write("Status.md", QUERY.formatted("extensions"));
+        write("Status.md", QUERY.formatted("configuration"));
         var curator = DaggerDirectoryExtensionTest_TestCurator.create().curator();
         curator.run(RunMode.ONCE);
         var status = Files.readString(vaultPath.resolve("Status.md"));

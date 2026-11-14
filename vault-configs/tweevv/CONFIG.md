@@ -25,7 +25,7 @@ extensions:
       - ✉️ Eerstvolgende nieuwsbrief
 ```
 
-Extensies die de curator voor deze vault laadt. De `extensions` query toont hun status:
+Extensies die de curator voor deze vault laadt. De `configuration` query toont hun status:
 
-<!--query:extensions-->
+<!--query:configuration-->
 <!--/query-->

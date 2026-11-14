@@ -20,7 +20,7 @@ extensions:
       - 👨🏻‍💻 Various
 ```
 
-Extensions loaded by the curator for this vault. Use the `extensions` query to see their status:
+Extensions loaded by the curator for this vault. Use the `configuration` query to see their status:
 
-<!--query:extensions-->
+<!--query:configuration-->
 <!--/query-->
