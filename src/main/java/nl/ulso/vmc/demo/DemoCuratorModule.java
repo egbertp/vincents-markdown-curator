@@ -6,6 +6,7 @@ import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
 import nl.ulso.curator.addon.alfred.AlfredExtensionModule;
 import nl.ulso.curator.addon.journal.JournalExtensionModule;
+import nl.ulso.curator.addon.omnifocus.OmniFocusExtensionModule;
 import nl.ulso.curator.addon.project.ProjectExtensionModule;
 import nl.ulso.curator.addon.projectjournal.ProjectJournalExtensionModule;
 
@@ -20,6 +21,7 @@ import static nl.ulso.curator.VaultPaths.pathInUserHome;
     ProjectExtensionModule.class,
     JournalExtensionModule.class,
     ProjectJournalExtensionModule.class,
+    OmniFocusExtensionModule.class,
     AlfredExtensionModule.class
 })
 public class DemoCuratorModule
@@ -37,7 +39,6 @@ public class DemoCuratorModule
         return "WATCHDOC";
     }
 
-    /// The configuration document enables and configures the extensions.
     @Provides
     @Named(CONFIGURATION_DOCUMENT_KEY)
     static String configurationDocument()

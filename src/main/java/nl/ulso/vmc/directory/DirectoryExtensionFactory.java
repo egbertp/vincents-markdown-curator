@@ -3,7 +3,7 @@ package nl.ulso.vmc.directory;
 import jakarta.inject.Inject;
 import nl.ulso.curator.extension.Extension;
 import nl.ulso.curator.extension.ExtensionFactory;
-import nl.ulso.curator.extension.Services;
+import nl.ulso.curator.extension.ServiceRegistry;
 import nl.ulso.dictionary.Dictionary;
 
 import java.util.Map;
@@ -52,7 +52,7 @@ final class DirectoryExtensionFactory
     }
 
     @Override
-    public Extension create(Dictionary configuration, Services services)
+    public Extension create(Dictionary configuration, ServiceRegistry serviceRegistry)
     {
         return factory.create(new DirectorySettings(
             configuration.string(TEAMS_FOLDER, "Teams"),

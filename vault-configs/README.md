@@ -8,5 +8,3 @@ The configuration documents for the vaults of the curators in this project. Each
 | Rabobank | `~/Rabobank/Notes`  | `rabobank/CONFIG.md`    |
 | TweeVV   | `~/TweeVV/Notes`    | `tweevv/CONFIG.md`      |
 | Demo     | `~/Code/markdown-curator-demo/vault` | `demo/CONFIG.md` |
-
-The `VaultConfigurationTest` verifies that every extension and every setting in these files exists.
