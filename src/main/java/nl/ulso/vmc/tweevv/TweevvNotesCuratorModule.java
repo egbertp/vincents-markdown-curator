@@ -7,7 +7,6 @@ import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
 import nl.ulso.curator.change.ChangeProcessor;
 import nl.ulso.curator.query.Query;
-import nl.ulso.vmc.hook.HooksQuery;
 import nl.ulso.vmc.tweevv.trainers.*;
 import nl.ulso.vmc.tweevv.volunteers.VolunteeringModule;
 
@@ -47,10 +46,6 @@ abstract class TweevvNotesCuratorModule
     @Binds
     @IntoSet
     abstract ChangeProcessor bindTrainerModel(TrainerModel trainerModel);
-
-    @Binds
-    @IntoSet
-    abstract Query bindHooksQuery(HooksQuery hooksQuery);
 
     @Binds
     @IntoSet

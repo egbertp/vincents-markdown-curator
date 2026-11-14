@@ -9,7 +9,6 @@ import nl.ulso.curator.query.Query;
 import nl.ulso.vmc.bilateral.BilateralMeetingExtensionModule;
 import nl.ulso.vmc.directory.DirectoryExtensionModule;
 import nl.ulso.vmc.graph.*;
-import nl.ulso.vmc.hook.HooksQuery;
 
 import java.nio.file.Path;
 import java.util.Set;
@@ -66,10 +65,6 @@ abstract class RabobankNotesCuratorModule
     @IntoSet
     abstract Query bindArchitectureDecisionRecordsQuery(
         ArchitectureDecisionRecordsQuery architectureDecisionRecordsQuery);
-
-    @Binds
-    @IntoSet
-    abstract Query bindHooksQuery(HooksQuery systemsQuery);
 
     @Binds
     abstract MermaidNodeClassifier bindProjectNodeClassifier(

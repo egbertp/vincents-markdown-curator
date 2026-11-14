@@ -6,7 +6,6 @@ import dagger.multibindings.IntoSet;
 import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
 import nl.ulso.curator.query.Query;
-import nl.ulso.vmc.hook.HooksQuery;
 import nl.ulso.vmc.personal.gaming.GamingModule;
 import nl.ulso.vmc.personal.reading.ReadingModule;
 import nl.ulso.vmc.personal.writing.WritingModule;
@@ -45,8 +44,4 @@ abstract class PersonalNotesCuratorModule
     {
         return "CONFIG";
     }
-
-    @Binds
-    @IntoSet
-    abstract Query bindHooksQuery(HooksQuery HooksQuery);
 }
