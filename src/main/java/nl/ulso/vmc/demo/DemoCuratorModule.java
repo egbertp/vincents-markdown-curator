@@ -4,11 +4,6 @@ import dagger.Module;
 import dagger.Provides;
 import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
-import nl.ulso.curator.addon.alfred.AlfredExtensionModule;
-import nl.ulso.curator.addon.journal.JournalExtensionModule;
-import nl.ulso.curator.addon.omnifocus.OmniFocusExtensionModule;
-import nl.ulso.curator.addon.project.ProjectExtensionModule;
-import nl.ulso.curator.addon.projectjournal.ProjectJournalExtensionModule;
 
 import java.nio.file.Path;
 
@@ -16,14 +11,7 @@ import static nl.ulso.curator.CuratorModule.CONFIGURATION_DOCUMENT_KEY;
 import static nl.ulso.curator.CuratorModule.WATCH_DOCUMENT_KEY;
 import static nl.ulso.curator.VaultPaths.pathInUserHome;
 
-@Module(includes = {
-    CuratorModule.class,
-    ProjectExtensionModule.class,
-    JournalExtensionModule.class,
-    ProjectJournalExtensionModule.class,
-    OmniFocusExtensionModule.class,
-    AlfredExtensionModule.class
-})
+@Module(includes = {CuratorModule.class})
 public class DemoCuratorModule
 {
     @Provides

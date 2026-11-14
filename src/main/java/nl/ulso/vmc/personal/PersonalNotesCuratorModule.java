@@ -5,11 +5,6 @@ import dagger.Module;
 import dagger.multibindings.IntoSet;
 import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
-import nl.ulso.curator.addon.alfred.AlfredExtensionModule;
-import nl.ulso.curator.addon.journal.JournalExtensionModule;
-import nl.ulso.curator.addon.omnifocus.OmniFocusExtensionModule;
-import nl.ulso.curator.addon.project.ProjectExtensionModule;
-import nl.ulso.curator.addon.projectjournal.ProjectJournalExtensionModule;
 import nl.ulso.curator.query.Query;
 import nl.ulso.vmc.backlink.BacklinkModule;
 import nl.ulso.vmc.hook.HooksQuery;
@@ -25,11 +20,6 @@ import static nl.ulso.curator.VaultPaths.pathInUserHome;
 
 @Module(includes = {
     CuratorModule.class,
-    ProjectExtensionModule.class,
-    JournalExtensionModule.class,
-    ProjectJournalExtensionModule.class,
-    AlfredExtensionModule.class,
-    OmniFocusExtensionModule.class,
     WritingModule.class,
     ReadingModule.class,
     GamingModule.class,
