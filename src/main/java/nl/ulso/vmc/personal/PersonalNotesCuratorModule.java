@@ -18,9 +18,7 @@ import nl.ulso.vmc.personal.reading.ReadingModule;
 import nl.ulso.vmc.personal.writing.WritingModule;
 
 import java.nio.file.Path;
-import java.util.Locale;
 
-import static java.util.Locale.ENGLISH;
 import static nl.ulso.curator.CuratorModule.CONFIGURATION_DOCUMENT_KEY;
 import static nl.ulso.curator.CuratorModule.WATCH_DOCUMENT_KEY;
 import static nl.ulso.curator.VaultPaths.pathInUserHome;
@@ -43,12 +41,6 @@ abstract class PersonalNotesCuratorModule
     static Path provideVaultPath()
     {
         return pathInUserHome("Personal", "Notes");
-    }
-
-    @Provides
-    static Locale provideLocale()
-    {
-        return ENGLISH;
     }
 
     @Provides

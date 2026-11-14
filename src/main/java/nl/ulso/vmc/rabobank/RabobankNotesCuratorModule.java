@@ -18,10 +18,8 @@ import nl.ulso.vmc.graph.*;
 import nl.ulso.vmc.hook.HooksQuery;
 
 import java.nio.file.Path;
-import java.util.Locale;
 import java.util.Set;
 
-import static java.util.Locale.ENGLISH;
 import static nl.ulso.curator.CuratorModule.CONFIGURATION_DOCUMENT_KEY;
 import static nl.ulso.curator.CuratorModule.WATCH_DOCUMENT_KEY;
 import static nl.ulso.curator.VaultPaths.pathInUserHome;
@@ -51,12 +49,6 @@ abstract class RabobankNotesCuratorModule
     static Path provideVaultPath()
     {
         return pathInUserHome("Rabobank", "Notes");
-    }
-
-    @Provides
-    static Locale provideLocale()
-    {
-        return ENGLISH;
     }
 
     @Provides

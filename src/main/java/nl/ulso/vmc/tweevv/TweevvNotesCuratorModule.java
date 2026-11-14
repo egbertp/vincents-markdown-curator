@@ -18,7 +18,6 @@ import nl.ulso.vmc.tweevv.trainers.*;
 import nl.ulso.vmc.tweevv.volunteers.VolunteeringModule;
 
 import java.nio.file.Path;
-import java.util.Locale;
 
 import static nl.ulso.curator.CuratorModule.CONFIGURATION_DOCUMENT_KEY;
 import static nl.ulso.curator.CuratorModule.WATCH_DOCUMENT_KEY;
@@ -40,12 +39,6 @@ abstract class TweevvNotesCuratorModule
     static Path provideVaultPath()
     {
         return pathInUserHome("TweeVV", "Notes");
-    }
-
-    @Provides
-    static Locale provideLocale()
-    {
-        return Locale.forLanguageTag("nl");
     }
 
     @Provides
