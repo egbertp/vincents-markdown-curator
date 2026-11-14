@@ -10,6 +10,7 @@ import java.util.Map;
 
 import static java.util.Collections.emptyMap;
 import static nl.ulso.curator.change.Change.isPayloadType;
+import static nl.ulso.curator.query.QueryResult.unorderedList;
 
 /// Lists all hooks (bookmarks) for a document from Hook.
 public class HooksQuery
@@ -17,16 +18,13 @@ public class HooksQuery
 {
     private final HookmarkRepository repository;
     private final DocumentPathResolver documentPathResolver;
-    private final QueryResultFactory resultFactory;
 
     @Inject
     public HooksQuery(
-        HookmarkRepository repository, DocumentPathResolver documentPathResolver,
-        QueryResultFactory resultFactory)
+        HookmarkRepository repository, DocumentPathResolver documentPathResolver)
     {
         this.repository = repository;
         this.documentPathResolver = documentPathResolver;
-        this.resultFactory = resultFactory;
     }
 
     @Override
@@ -63,7 +61,7 @@ public class HooksQuery
     public QueryResult run(QueryDefinition definition)
     {
         var documentUri = resolveUri(definition.document());
-        return resultFactory.unorderedList(
+        return unorderedList(
             repository.listHooks(documentUri).stream().map(Hook::toMarkdown).toList());
     }
 

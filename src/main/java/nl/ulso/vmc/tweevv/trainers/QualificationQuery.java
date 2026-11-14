@@ -9,8 +9,9 @@ import java.util.Map;
 
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
-import static nl.ulso.curator.query.QueryResultFactory.Alignment.LEFT;
-import static nl.ulso.curator.query.QueryResultFactory.Alignment.RIGHT;
+import static nl.ulso.curator.query.QueryResult.Alignment.LEFT;
+import static nl.ulso.curator.query.QueryResult.Alignment.RIGHT;
+import static nl.ulso.curator.query.QueryResult.table;
 
 /// Generates a table of all qualifications in a season, including the trainers who qualify for it.
 @Singleton
@@ -22,9 +23,9 @@ public class QualificationQuery
     private static final String TRAINER_COLUMN = "Trainer(s)";
 
     @Inject
-    QualificationQuery(TrainerModel trainerModel, QueryResultFactory queryResultFactory)
+    QualificationQuery(TrainerModel trainerModel)
     {
-        super(trainerModel, queryResultFactory);
+        super(trainerModel);
     }
 
     @Override
@@ -42,7 +43,7 @@ public class QualificationQuery
     @Override
     public QueryResult runFor(Season season, QueryDefinition definition)
     {
-        return queryResultFactory().table(
+        return table(
             List.of(QUALIFICATION_COLUMN, ALLOWANCE_COLUMN, TRAINER_COLUMN),
             List.of(LEFT, RIGHT, LEFT),
             season.qualifications()

@@ -9,8 +9,9 @@ import java.util.Map;
 
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
-import static nl.ulso.curator.query.QueryResultFactory.Alignment.LEFT;
-import static nl.ulso.curator.query.QueryResultFactory.Alignment.RIGHT;
+import static nl.ulso.curator.query.QueryResult.Alignment.LEFT;
+import static nl.ulso.curator.query.QueryResult.Alignment.RIGHT;
+import static nl.ulso.curator.query.QueryResult.table;
 
 /// Generates a table of all tariff groups in a season, including the training groups that qualify
 /// for it.
@@ -23,9 +24,9 @@ public class TariffGroupQuery
     private static final String TRAINING_GROUP_COLUMN = "Trainingsgroepen";
 
     @Inject
-    TariffGroupQuery(TrainerModel trainerModel, QueryResultFactory queryResultFactory)
+    TariffGroupQuery(TrainerModel trainerModel)
     {
-        super(trainerModel, queryResultFactory);
+        super(trainerModel);
     }
 
     @Override
@@ -43,7 +44,7 @@ public class TariffGroupQuery
     @Override
     protected QueryResult runFor(Season season, QueryDefinition definition)
     {
-        return queryResultFactory().table(
+        return table(
             List.of(TARIFF_GROUP_COLUMN, TARIFF_COLUMN, TRAINING_GROUP_COLUMN),
             List.of(LEFT, RIGHT, LEFT),
             season.tariffGroups()

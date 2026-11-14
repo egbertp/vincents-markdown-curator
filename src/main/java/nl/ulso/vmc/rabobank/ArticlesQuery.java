@@ -16,19 +16,19 @@ import static java.util.Comparator.comparing;
 import static java.util.Comparator.reverseOrder;
 import static java.util.regex.Pattern.compile;
 import static nl.ulso.curator.change.Change.isPayloadType;
+import static nl.ulso.curator.query.QueryResult.error;
+import static nl.ulso.curator.query.QueryResult.table;
 
 class ArticlesQuery
     implements Query
 {
     private static final String CONFLUENCE = "https://confluence.dev.rabobank.nl";
     private final Vault vault;
-    private final QueryResultFactory resultFactory;
 
     @Inject
-    ArticlesQuery(Vault vault, QueryResultFactory resultFactory)
+    ArticlesQuery(Vault vault)
     {
         this.vault = vault;
-        this.resultFactory = resultFactory;
     }
 
     @Override
@@ -67,8 +67,8 @@ class ArticlesQuery
             folder.accept(finder);
             var articles = finder.articles;
             articles.sort(comparing((Map<String, String> e) -> e.get("Date")).reversed());
-            return resultFactory.table(List.of("Date", "Title", "Publication"), articles);
-        }).orElseGet(() -> resultFactory.error("Couldn't find the folder 'Articles'"));
+            return table(List.of("Date", "Title", "Publication"), articles);
+        }).orElseGet(() -> error("Couldn't find the folder 'Articles'"));
     }
 
     /**

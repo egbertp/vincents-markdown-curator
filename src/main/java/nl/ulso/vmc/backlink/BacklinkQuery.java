@@ -9,6 +9,7 @@ import nl.ulso.emoji.EmojiStripper;
 import java.util.Map;
 
 import static java.util.Comparator.comparing;
+import static nl.ulso.curator.query.QueryResult.unorderedList;
 
 @Singleton
 final class BacklinkQuery
@@ -18,13 +19,11 @@ final class BacklinkQuery
     private static final String DOCUMENT_PROPERTY = "document";
 
     private final BacklinkRepository repository;
-    private final QueryResultFactory queryResultFactory;
 
     @Inject
-    BacklinkQuery(BacklinkRepository repository, QueryResultFactory queryResultFactory)
+    BacklinkQuery(BacklinkRepository repository)
     {
         this.repository = repository;
-        this.queryResultFactory = queryResultFactory;
     }
 
     @Override
@@ -74,6 +73,6 @@ final class BacklinkQuery
             .sorted(comparing(EmojiStripper::stripEmojisFrom))
             .map(documentName -> "[[" + documentName + "]]")
             .toList();
-        return queryResultFactory.unorderedList(links);
+        return unorderedList(links);
     }
 }

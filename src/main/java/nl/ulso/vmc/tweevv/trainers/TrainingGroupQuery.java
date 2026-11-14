@@ -9,8 +9,9 @@ import java.util.Map;
 
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
-import static nl.ulso.curator.query.QueryResultFactory.Alignment.LEFT;
-import static nl.ulso.curator.query.QueryResultFactory.Alignment.RIGHT;
+import static nl.ulso.curator.query.QueryResult.Alignment.LEFT;
+import static nl.ulso.curator.query.QueryResult.Alignment.RIGHT;
+import static nl.ulso.curator.query.QueryResult.table;
 
 /// Generates a table of all traing groups in a season, including their trainers.
 @Singleton
@@ -23,9 +24,9 @@ public final class TrainingGroupQuery
     private static final String TRAINER_COLUMN = "Trainer(s)";
 
     @Inject
-    TrainingGroupQuery(TrainerModel trainerModel, QueryResultFactory queryResultFactory)
+    TrainingGroupQuery(TrainerModel trainerModel)
     {
-        super(trainerModel, queryResultFactory);
+        super(trainerModel);
     }
 
     @Override
@@ -43,7 +44,7 @@ public final class TrainingGroupQuery
     @Override
     protected QueryResult runFor(Season season, QueryDefinition definition)
     {
-        return queryResultFactory().table(
+        return table(
             List.of(TRAINING_GROUP_COLUMN, TARIFF_GROEP_COLUMN, PRACTICES_COLUMN, TRAINER_COLUMN),
             List.of(LEFT, LEFT, RIGHT, LEFT),
             season.trainingGroups()

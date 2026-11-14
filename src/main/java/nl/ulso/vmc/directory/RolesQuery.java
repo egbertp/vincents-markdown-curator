@@ -7,18 +7,17 @@ import nl.ulso.curator.query.*;
 import java.util.*;
 
 import static java.util.Comparator.comparing;
+import static nl.ulso.curator.query.QueryResult.table;
 
 class RolesQuery
     implements Query
 {
     private final Directory directory;
-    private final QueryResultFactory queryResultFactory;
 
     @Inject
-    public RolesQuery(Directory directory, QueryResultFactory queryResultFactory)
+    public RolesQuery(Directory directory)
     {
         this.directory = directory;
-        this.queryResultFactory = queryResultFactory;
     }
 
     @Override
@@ -61,10 +60,10 @@ class RolesQuery
                     "Role", role.description()
                 ))
                 .toList();
-            return queryResultFactory.table(List.of("Organizational Unit", "Role"), roles);
+            return table(List.of("Organizational Unit", "Role"), roles);
 
         }).orElseGet(() ->
-            queryResultFactory.error("Not a valid contact configured.")
+            QueryResult.error("Not a valid contact configured.")
         );
     }
 

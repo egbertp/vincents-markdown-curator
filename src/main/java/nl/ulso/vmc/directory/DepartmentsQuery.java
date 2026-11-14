@@ -9,18 +9,19 @@ import java.util.*;
 
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
+import static nl.ulso.curator.query.QueryResult.error;
+import static nl.ulso.curator.query.QueryResult.table;
+import static nl.ulso.curator.query.QueryResult.unorderedList;
 
 class DepartmentsQuery
     implements Query
 {
     private final Directory directory;
-    private final QueryResultFactory resultFactory;
 
     @Inject
-    public DepartmentsQuery(Directory directory, QueryResultFactory resultFactory)
+    public DepartmentsQuery(Directory directory)
     {
         this.directory = directory;
-        this.resultFactory = resultFactory;
     }
 
     @Override
@@ -91,7 +92,7 @@ class DepartmentsQuery
                             .sorted(comparing(Document::sortableTitle))
                             .map(Document::link)
                             .toList();
-                        return resultFactory.unorderedList(departments);
+                        return unorderedList(departments);
                     }
                     case "table" ->
                     {
@@ -120,15 +121,15 @@ class DepartmentsQuery
                         var columns = new ArrayList<String>(roles.size() + 1);
                         columns.add("Department");
                         columns.addAll(roles);
-                        return resultFactory.table(columns, rows);
+                        return table(columns, rows);
                     }
                     default ->
                     {
-                        return resultFactory.error("Unsupported style: " + style);
+                        return error("Unsupported style: " + style);
                     }
                 }
             })
-            .orElseGet(() -> resultFactory.error(
+            .orElseGet(() -> error(
                 "This document does not represent an organizational unit."));
     }
 }

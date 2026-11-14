@@ -9,18 +9,18 @@ import java.util.List;
 import java.util.Map;
 
 import static java.util.stream.Collectors.joining;
+import static nl.ulso.curator.query.QueryResult.error;
+import static nl.ulso.curator.query.QueryResult.table;
 
 public class ReadingQuery
     implements Query
 {
     private final Library library;
-    private final QueryResultFactory resultFactory;
 
     @Inject
-    public ReadingQuery(Library library, QueryResultFactory resultFactory)
+    public ReadingQuery(Library library)
     {
         this.library = library;
-        this.resultFactory = resultFactory;
     }
 
     @Override
@@ -60,7 +60,7 @@ public class ReadingQuery
         var year = configuration.integer("year", -1);
         if (year == -1)
         {
-            return resultFactory.error("No year specified");
+            return error("No year specified");
         }
         var table = library.readingFor(year).stream()
             .map(session -> Map.of(
@@ -76,7 +76,7 @@ public class ReadingQuery
                 )
             )
             .toList();
-        return resultFactory.table(List.of("Title", "Author(s)", "Rating"), table);
+        return table(List.of("Title", "Author(s)", "Rating"), table);
     }
 
     private static String formatRating(int rating)

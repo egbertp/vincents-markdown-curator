@@ -7,18 +7,17 @@ import nl.ulso.curator.query.*;
 import java.util.*;
 
 import static java.util.Comparator.reverseOrder;
+import static nl.ulso.curator.query.QueryResult.table;
 
 final class ArticleQuery
     implements Query
 {
     private final ArticleRepository articleRepository;
-    private final QueryResultFactory queryResultFactory;
 
     @Inject
-    ArticleQuery(ArticleRepository articleRepository, QueryResultFactory queryResultFactory)
+    ArticleQuery(ArticleRepository articleRepository)
     {
         this.articleRepository = articleRepository;
-        this.queryResultFactory = queryResultFactory;
     }
 
     @Override
@@ -48,7 +47,7 @@ final class ArticleQuery
     @Override
     public QueryResult run(QueryDefinition definition)
     {
-        return queryResultFactory.table(
+        return table(
             List.of("Date", "Title"),
             articleRepository.articles()
                 .sorted(reverseOrder())

@@ -13,6 +13,8 @@ import static java.time.ZoneId.systemDefault;
 import static java.time.temporal.ChronoUnit.DAYS;
 import static java.time.temporal.ChronoUnit.WEEKS;
 import static java.util.Collections.emptyMap;
+import static nl.ulso.curator.query.QueryResult.empty;
+import static nl.ulso.curator.query.QueryResult.table;
 import static nl.ulso.vmc.bilateral.BilateralMeetingRepository.FALLBACK_NEVER;
 
 @ExtensionScope
@@ -29,18 +31,15 @@ final class BilateralMeetingQuery
     private static final String COLUMN_RECURRENCE = "Recurrence";
 
     private final BilateralMeetingRepository bilateralMeetingRepository;
-    private final QueryResultFactory queryResultFactory;
     private final NewDayAlarm newDayAlarm;
 
     @Inject
     BilateralMeetingQuery(
         BilateralMeetingRepository bilateralMeetingRepository,
-        NewDayAlarm newDayAlarm,
-        QueryResultFactory queryResultFactory
+        NewDayAlarm newDayAlarm
     )
     {
         this.bilateralMeetingRepository = bilateralMeetingRepository;
-        this.queryResultFactory = queryResultFactory;
         this.newDayAlarm = newDayAlarm;
     }
 
@@ -82,8 +81,8 @@ final class BilateralMeetingQuery
                 COLUMN_RECURRENCE, computeRecurrence(counterpart.recurrenceInDays())
             )));
         return table.isEmpty()
-               ? queryResultFactory.empty()
-               : queryResultFactory.table(
+               ? empty()
+               : table(
                    List.of(COLUMN_DATE, COLUMN_COUNTERPART, COLUMN_WHEN, COLUMN_RECURRENCE), table);
     }
 

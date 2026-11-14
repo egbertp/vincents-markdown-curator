@@ -14,6 +14,7 @@ import static de.siegmar.fastcsv.writer.LineDelimiter.PLATFORM;
 import static java.lang.System.lineSeparator;
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
+import static nl.ulso.curator.query.QueryResult.string;
 
 /// Generates CSV data for trainers in a season; the CSV contains everything needed to later
 /// generate and send out trainer agreements (by the secretary), pay out trainer compensations (by
@@ -42,9 +43,9 @@ public class TrainerCsvQuery
     private static final String COMPENSATION_COLUMN = "Vergoeding";
 
     @Inject
-    TrainerCsvQuery(TrainerModel trainerModel, QueryResultFactory queryResultFactory)
+    TrainerCsvQuery(TrainerModel trainerModel)
     {
-        super(trainerModel, queryResultFactory);
+        super(trainerModel);
     }
 
     @Override
@@ -104,7 +105,7 @@ public class TrainerCsvQuery
             csvWriter.flush();
             stringWriter.write("```");
             stringWriter.write(lineSeparator());
-            return queryResultFactory().string(stringWriter.toString());
+            return string(stringWriter.toString());
         }
         catch (IOException e)
         {

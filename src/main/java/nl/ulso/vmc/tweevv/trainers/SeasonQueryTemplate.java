@@ -9,6 +9,7 @@ import java.text.NumberFormat;
 import java.util.*;
 
 import static nl.ulso.curator.change.Change.isPayloadType;
+import static nl.ulso.curator.query.QueryResult.error;
 
 /// Base class for queries that act on a specific season; the season is pre-selected, either pulled
 /// from the document name if it matches the name of a season, and otherwise pulled from the
@@ -20,12 +21,10 @@ abstract class SeasonQueryTemplate
     private static final String CURRENCY = "EUR";
 
     private final TrainerModel trainerModel;
-    private final QueryResultFactory queryResultFactory;
 
-    protected SeasonQueryTemplate(TrainerModel model, QueryResultFactory factory)
+    protected SeasonQueryTemplate(TrainerModel model)
     {
         trainerModel = model;
-        queryResultFactory = factory;
     }
 
     @Override
@@ -48,17 +47,12 @@ abstract class SeasonQueryTemplate
         var season = trainerModel.season(seasonName);
         if (season == null)
         {
-            return queryResultFactory.error("No season found for '" + seasonName + "'");
+            return error("No season found for '" + seasonName + "'");
         }
         return runFor(season, definition);
     }
 
     protected abstract QueryResult runFor(Season season, QueryDefinition definition);
-
-    protected final QueryResultFactory queryResultFactory()
-    {
-        return queryResultFactory;
-    }
 
     /// @param amount Amount to format in Euros
     /// @return The amount as a string in Euros, using the Dutch locale.

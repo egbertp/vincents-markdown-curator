@@ -9,18 +9,18 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.Comparator.comparing;
+import static nl.ulso.curator.query.QueryResult.error;
+import static nl.ulso.curator.query.QueryResult.table;
 
 final class VolunteersQuery
     implements Query
 {
     private final VolunteeringModel model;
-    private final QueryResultFactory resultFactory;
 
     @Inject
-    VolunteersQuery(VolunteeringModel model, QueryResultFactory resultFactory)
+    VolunteersQuery(VolunteeringModel model)
     {
         this.model = model;
-        this.resultFactory = resultFactory;
     }
 
     @Override
@@ -53,7 +53,7 @@ final class VolunteersQuery
         var season = definition.configuration().string("season", null);
         if (season == null)
         {
-            return resultFactory.error("Property 'season' is not specified");
+            return error("Property 'season' is not specified");
         }
         var list = model.volunteersFor(season).entrySet().stream()
             .map(entry -> Map.of(
@@ -66,6 +66,6 @@ final class VolunteersQuery
             )
             .sorted(comparing(map -> map.get("Vrijwilliger")))
             .toList();
-        return resultFactory.table(List.of("Vrijwilliger", "Taak"), list);
+        return table(List.of("Vrijwilliger", "Taak"), list);
     }
 }

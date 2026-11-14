@@ -7,16 +7,15 @@ import nl.ulso.curator.query.*;
 
 import java.util.Map;
 
+import static nl.ulso.curator.query.QueryResult.string;
+
 @Singleton
 final class DisabledGraphQuery
     implements Query
 {
-    private final QueryResultFactory queryResultFactory;
-
     @Inject
-    DisabledGraphQuery(QueryResultFactory queryResultFactory)
+    DisabledGraphQuery()
     {
-        this.queryResultFactory = queryResultFactory;
     }
 
     @Override
@@ -46,7 +45,7 @@ final class DisabledGraphQuery
     @Override
     public QueryResult run(QueryDefinition definition)
     {
-        return queryResultFactory.string(
+        return string(
             "*(The graph query is currently disabled. Apologies to me for the inconvenience I've" +
             " brought myself!)*");
     }

@@ -9,8 +9,9 @@ import java.util.Map;
 
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
-import static nl.ulso.curator.query.QueryResultFactory.Alignment.LEFT;
-import static nl.ulso.curator.query.QueryResultFactory.Alignment.RIGHT;
+import static nl.ulso.curator.query.QueryResult.Alignment.LEFT;
+import static nl.ulso.curator.query.QueryResult.Alignment.RIGHT;
+import static nl.ulso.curator.query.QueryResult.table;
 
 /// Generates a concise table of all trainers in a season, including their qualifications and the
 /// teams they train.
@@ -27,9 +28,9 @@ public class TrainerQuery
     private static final String COMPENSATION_COLUMN = "Vergoeding";
 
     @Inject
-    TrainerQuery(TrainerModel trainerModel, QueryResultFactory queryResultFactory)
+    TrainerQuery(TrainerModel trainerModel)
     {
-        super(trainerModel, queryResultFactory);
+        super(trainerModel);
     }
 
     @Override
@@ -47,7 +48,7 @@ public class TrainerQuery
     @Override
     protected QueryResult runFor(Season season, QueryDefinition definition)
     {
-        return queryResultFactory().table(
+        return table(
             List.of(TRAINER_COLUMN, TEAM_COLUMN, QUALIFICATION_COLUMN, COMPENSATION_COLUMN),
             List.of(LEFT, LEFT, LEFT, RIGHT),
             season.trainers()

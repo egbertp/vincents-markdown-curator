@@ -10,19 +10,19 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.Comparator.comparing;
+import static nl.ulso.curator.query.QueryResult.table;
+import static nl.ulso.curator.query.QueryResult.unorderedList;
 
 final class GroupQuery
     implements Query
 {
     private static final int JULY_SEASON_END = 7;
     private final VolunteeringModel model;
-    private final QueryResultFactory resultFactory;
 
     @Inject
-    GroupQuery(VolunteeringModel model, QueryResultFactory resultFactory)
+    GroupQuery(VolunteeringModel model)
     {
         this.model = model;
-        this.resultFactory = resultFactory;
     }
 
     @Override
@@ -70,10 +70,9 @@ final class GroupQuery
             .toList();
         if (format.contentEquals("table"))
         {
-            return resultFactory.table(List.of("Vrijwilliger", "Rol"), table);
+            return table(List.of("Vrijwilliger", "Rol"), table);
         }
-        var list = table.stream().map(map -> map.get("Vrijwilliger")).toList();
-        return resultFactory.unorderedList(list);
+        return unorderedList(table.stream().map(map -> map.get("Vrijwilliger")).toList());
     }
 
     private String currentSeason()

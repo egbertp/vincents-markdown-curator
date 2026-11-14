@@ -8,6 +8,8 @@ import java.util.HashSet;
 import java.util.Map;
 
 import static java.lang.Integer.max;
+import static nl.ulso.curator.query.QueryResult.error;
+import static nl.ulso.curator.query.QueryResult.string;
 
 /// Query to generate graphs from notes.
 ///
@@ -16,13 +18,11 @@ public final class MermaidGraphQuery
     implements Query
 {
     private final MermaidGraph graph;
-    private final QueryResultFactory resultFactory;
 
     @Inject
-    public MermaidGraphQuery(MermaidGraph mermaidGraph, QueryResultFactory resultFactory)
+    public MermaidGraphQuery(MermaidGraph mermaidGraph)
     {
         this.graph = mermaidGraph;
-        this.resultFactory = resultFactory;
     }
 
     @Override
@@ -62,8 +62,8 @@ public final class MermaidGraphQuery
         var mermaid = graph.mermaidGraphFor(seedName, maxDepth, new HashSet<>(excludedTypeNames));
         if (mermaid.isBlank())
         {
-            return resultFactory.error("No graph available.");
+            return error("No graph available.");
         }
-        return resultFactory.string(mermaid);
+        return string(mermaid);
     }
 }
