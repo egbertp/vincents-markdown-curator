@@ -75,7 +75,7 @@ class DirectoryExtensionTest
         assertThat(curator.query("roles").description())
             .isNotEqualTo(curator.query("unknown").description());
         assertThat(Files.readString(vaultPath.resolve("Status.md")))
-            .contains("- 🟢 **directory**");
+            .contains("- ✅ **directory**");
     }
 
     @Test
@@ -104,7 +104,7 @@ class DirectoryExtensionTest
         for (var extension : new String[]{
             "alfred", "bilateral", "directory", "journal", "project", "projectjournal"})
         {
-            assertThat(status).contains("- 🟢 **" + extension + "**");
+            assertThat(status).contains("- ✅ **" + extension + "**");
         }
     }
 
