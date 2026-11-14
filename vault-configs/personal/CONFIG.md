@@ -1,4 +1,4 @@
----
+```yaml
 extensions:
   project:
     folder: Projects
@@ -18,7 +18,7 @@ extensions:
     exclude:
       - 🤖 Routine
       - 👨🏻‍💻 Various
----
+```
 
 Extensions loaded by the curator for this vault. Use the `extensions` query to see their status:
 

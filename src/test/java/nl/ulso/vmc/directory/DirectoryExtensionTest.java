@@ -61,11 +61,11 @@ class DirectoryExtensionTest
         throws IOException
     {
         write("CONFIG.md", """
-            ---
+            ```yaml
             extensions:
               directory:
                 teams-folder: Groups
-            ---
+            ```
             """);
         write("Groups/Team A.md", "");
         write("Contacts/Alice.md", "");
@@ -83,7 +83,7 @@ class DirectoryExtensionTest
         throws IOException
     {
         write("CONFIG.md", """
-            ---
+            ```yaml
             extensions:
               project:
               journal:
@@ -92,7 +92,7 @@ class DirectoryExtensionTest
                 projects-path: Projects
               bilateral:
               directory:
-            ---
+            ```
             """);
         write("Projects/Project.md", "");
         write("Journal/2026-11-07.md", "## Activities\n\n- [[Project]]\n");

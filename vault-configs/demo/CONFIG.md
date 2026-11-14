@@ -1,4 +1,4 @@
----
+```yaml
 extensions:
   project:
     folder: Projects
@@ -10,7 +10,7 @@ extensions:
   projectjournal:
   alfred:
     projects-path: Projects
----
+```
 
 Extensions loaded by the curator for this vault. Use the `extensions` query to see their status:
 

@@ -1,4 +1,4 @@
----
+```yaml
 extensions:
   project:
     folder: Projecten
@@ -23,7 +23,7 @@ extensions:
       - 🏐 Diversen
       - 💶 Declaraties
       - ✉️ Eerstvolgende nieuwsbrief
----
+```
 
 Extensies die de curator voor deze vault laadt. De `extensions` query toont hun status:
 

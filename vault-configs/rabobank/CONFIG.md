@@ -1,4 +1,4 @@
----
+```yaml
 extensions:
   project:
     folder: Projects
@@ -32,7 +32,7 @@ extensions:
     contacts-folder: Contacts
     third-parties-folder: 3rd Parties
     contacts-section: Contacts
----
+```
 
 Extensions loaded by the curator for this vault. Use the `extensions` query to see their status:
 
