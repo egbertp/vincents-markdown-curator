@@ -7,7 +7,6 @@ import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
 import nl.ulso.curator.change.ChangeProcessor;
 import nl.ulso.curator.query.Query;
-import nl.ulso.vmc.backlink.BacklinkModule;
 import nl.ulso.vmc.hook.HooksQuery;
 import nl.ulso.vmc.tweevv.trainers.*;
 import nl.ulso.vmc.tweevv.volunteers.VolunteeringModule;
@@ -20,8 +19,7 @@ import static nl.ulso.curator.VaultPaths.pathInUserHome;
 
 @Module(includes = {
     CuratorModule.class,
-    VolunteeringModule.class,
-    BacklinkModule.class
+    VolunteeringModule.class
 })
 abstract class TweevvNotesCuratorModule
 {

@@ -6,7 +6,6 @@ import dagger.multibindings.IntoSet;
 import jakarta.inject.Named;
 import nl.ulso.curator.CuratorModule;
 import nl.ulso.curator.query.Query;
-import nl.ulso.vmc.backlink.BacklinkModule;
 import nl.ulso.vmc.bilateral.BilateralMeetingExtensionModule;
 import nl.ulso.vmc.directory.DirectoryExtensionModule;
 import nl.ulso.vmc.graph.*;
@@ -26,8 +25,7 @@ import static nl.ulso.vmc.graph.Shape.STADIUM;
     CuratorModule.class,
     BilateralMeetingExtensionModule.class,
     DirectoryExtensionModule.class,
-    MermaidGraphModule.class,
-    BacklinkModule.class
+    MermaidGraphModule.class
 })
 abstract class RabobankNotesCuratorModule
 {
