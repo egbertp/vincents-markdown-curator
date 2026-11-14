@@ -2,11 +2,14 @@ package nl.ulso.vmc.directory;
 
 import dagger.Binds;
 import dagger.Module;
+import dagger.Provides;
 import dagger.multibindings.IntoSet;
 import nl.ulso.curator.change.ChangeProcessor;
 import nl.ulso.curator.extension.ExtensionBinding;
+import nl.ulso.curator.extension.ExtensionScope;
 import nl.ulso.curator.query.Query;
 import nl.ulso.curator.statistics.MeasurementTracker;
+import nl.ulso.dictionary.Dictionary;
 
 /// Bindings of the directory extension; see [DirectoryExtension].
 ///
@@ -15,6 +18,13 @@ import nl.ulso.curator.statistics.MeasurementTracker;
 @Module
 abstract class DirectoryModule
 {
+    @Provides
+    @ExtensionScope
+    static DirectorySettings provideDirectorySettings(Dictionary configuration)
+    {
+        return DirectorySettings.from(configuration);
+    }
+
     @Binds
     @IntoSet
     @ExtensionBinding

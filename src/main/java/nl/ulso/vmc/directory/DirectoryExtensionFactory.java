@@ -54,11 +54,6 @@ final class DirectoryExtensionFactory
     @Override
     public Extension create(Dictionary configuration, ExtensionContext context)
     {
-        return factory.create(new DirectorySettings(
-            configuration.string(TEAMS_FOLDER, "Teams"),
-            configuration.string(CONTACTS_FOLDER, "Contacts"),
-            configuration.string(THIRD_PARTIES_FOLDER, "3rd Parties"),
-            configuration.string(CONTACTS_SECTION, "Contacts")
-        ));
+        return factory.create(configuration);
     }
 }

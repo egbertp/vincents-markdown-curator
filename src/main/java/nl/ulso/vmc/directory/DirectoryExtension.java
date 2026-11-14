@@ -5,6 +5,7 @@ import dagger.Subcomponent;
 import nl.ulso.curator.extension.Extension;
 import nl.ulso.curator.extension.ExtensionModule;
 import nl.ulso.curator.extension.ExtensionScope;
+import nl.ulso.dictionary.Dictionary;
 
 /// The directory - teams, contacts and third parties - as an extension that is loaded at runtime.
 @ExtensionScope
@@ -15,6 +16,6 @@ public interface DirectoryExtension
     @Subcomponent.Factory
     interface Factory
     {
-        DirectoryExtension create(@BindsInstance DirectorySettings settings);
+        DirectoryExtension create(@BindsInstance Dictionary configuration);
     }
 }
