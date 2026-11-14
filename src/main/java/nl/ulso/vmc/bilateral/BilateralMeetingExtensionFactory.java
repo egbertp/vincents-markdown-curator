@@ -4,7 +4,7 @@ import jakarta.inject.Inject;
 import nl.ulso.curator.addon.journal.Journal;
 import nl.ulso.curator.extension.Extension;
 import nl.ulso.curator.extension.ExtensionFactory;
-import nl.ulso.curator.extension.ServiceRegistry;
+import nl.ulso.curator.extension.ExtensionContext;
 import nl.ulso.dictionary.Dictionary;
 
 import java.util.Set;
@@ -34,8 +34,8 @@ final class BilateralMeetingExtensionFactory
     }
 
     @Override
-    public Extension create(Dictionary configuration, ServiceRegistry serviceRegistry)
+    public Extension create(Dictionary configuration, ExtensionContext context)
     {
-        return factory.create(serviceRegistry.get(Journal.class));
+        return factory.create(context.service(Journal.class));
     }
 }
